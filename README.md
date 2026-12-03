@@ -4,6 +4,8 @@ Take a U.S. visa photo at home. The page watches the camera and tells you, one s
 
 It is **one HTML file**: `dist/us-visa-photo.html` (about 9 MB). No server, no install, no account. It works offline, and the camera image and photo never leave the device.
 
+**Use it online:** https://0x5859.github.io/us-visa-photo/ (works on phones, including iPhone, because it is served over https). The same file is downloadable from there, or build it yourself (below), and it runs from disk on a computer.
+
 > Not affiliated with the U.S. Department of State. Requirements can change, so compare against the official page before you submit:
 > https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html
 
@@ -26,7 +28,7 @@ Browsers only give web pages the camera on a computer-local file or an `https://
 - **Phone as the computer's camera** (best image quality, no hosting):
   - **Mac + iPhone:** Continuity Camera (macOS 13+, iOS 16+). Put the iPhone on a stand near the Mac and pick it in the camera list on the live screen.
   - **Windows 11 + Android:** Phone Link → *Use as a connected camera*.
-- **Open the same file from a web address.** Put `us-visa-photo.html` on any static HTTPS host, then open that address on the phone. For example, upload it to a GitHub repository with Pages enabled, or drag it onto Netlify Drop. There is still no server code, and the processing still happens on the phone.
+- **Open it from a web address.** Use https://0x5859.github.io/us-visa-photo/, or put `us-visa-photo.html` on any static HTTPS host and open that address on the phone. For example, upload it to a GitHub repository with Pages enabled, or drag it onto Netlify Drop. There is still no server code, and the processing still happens on the phone.
 - **Camera app fallback.** Wherever the live camera isn't allowed, the page offers **Take a photo** (the phone's own camera app) and checks and crops the result. Android can sometimes open the file from a file manager in Chrome; if it can't use the live camera there, it falls back to this.
 
 ## What it checks
