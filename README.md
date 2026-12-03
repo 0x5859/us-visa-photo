@@ -92,4 +92,4 @@ Browser tests (`npm run test:e2e`) run the built file over `file://` in Google C
 
 ## Licenses
 
-MediaPipe Tasks Vision and its models: Apache License 2.0. Inter and JetBrains Mono: SIL Open Font License 1.1.
+MediaPipe Tasks Vision and its models: Apache License 2.0. Inter and JetBrains Mono: SIL Open Font License 1.1. Full texts and details are in [licenses/](licenses/README.md).

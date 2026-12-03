@@ -33,6 +33,7 @@ jobs:
           mkdir -p site
           cp dist/us-visa-photo.html site/index.html
           cp dist/us-visa-photo.html site/us-visa-photo.html
+          cp -R licenses site/licenses
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
