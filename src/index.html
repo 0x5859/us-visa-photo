@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream: data:; font-src data:; connect-src blob: data:; worker-src blob:; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11171c" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Take a U.S. visa photo at home with live guidance. Runs entirely on your device.">
+<title>Visa Photo Booth</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317212b'/%3E%3Cpath d='M7 11V7h4M21 7h4v4M25 21v4h-4M11 25H7v-4' stroke='%23fff' stroke-width='2' fill='none'/%3E%3Cellipse cx='16' cy='14.5' rx='4.2' ry='5.2' fill='%23fff'/%3E%3C/svg%3E">
+<!--@STYLE-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2.5M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 17l5-5 4 4 2-2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="9" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-pass" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 3.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="12.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-fail" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-na" viewBox="0 0 16 16"><path d="M5 8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+<!-- ───────────────────────────── Start ───────────────────────────── -->
+<main class="screen start" id="screen-start" aria-labelledby="start-title">
+  <header class="masthead">
+    <span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="11" rx="3.4" ry="4.2" fill="currentColor"/><path d="M5.5 21c1-3.2 3.6-4.8 6.5-4.8s5.5 1.6 6.5 4.8" fill="currentColor"/></svg>Visa Photo Booth</span>
+    <span class="local-badge">Runs on this device, even offline</span>
+  </header>
+
+  <section class="intro">
+    <div class="nojs" id="nojs" role="alert"><b>This page can’t run here.</b> It needs JavaScript, and phones don’t run scripts in HTML files opened from the Files app or an email. Open it on a computer in Chrome, Edge, Firefox or Safari, or open it from an https:// web address.</div>
+    <h1 id="start-title" tabindex="-1">Take your U.S. visa photo at home</h1>
+    <p class="lede">Point a camera at yourself in front of a white wall. The screen tells you how to stand, where to look and when the light is right, then takes the photo and crops it to the official 2&#8239;×&#8239;2&nbsp;inch layout.</p>
+
+    <fieldset class="who">
+      <legend>Who is taking the photo?</legend>
+      <label class="choice">
+        <input type="radio" name="mode" value="helper" checked>
+        <span class="choice-body"><b>Someone is helping me</b><span>They hold the phone or camera about 1&nbsp;m (3&nbsp;ft) away and follow the tips on screen.</span></span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="mode" value="solo">
+        <span class="choice-body"><b>I'm on my own</b><span>Prop the device up at eye level. Tips are spoken aloud and the photo is taken when you hold still.</span></span>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn primary" id="btn-start" type="button"><svg class="i"><use href="#i-camera"/></svg>Start camera</button>
+      <button class="btn" id="btn-photo" type="button"><svg class="i"><use href="#i-image"/></svg>Check a photo instead</button>
+    </div>
+    <p class="engine" id="engine-status" role="status">Loading face analysis…</p>
+    <div class="notice" id="camera-notice" hidden></div>
+  </section>
+
+  <figure class="template" aria-labelledby="template-cap">
+    <svg viewBox="-70 0 470 300" role="img" aria-label="Diagram of the 2 by 2 inch photo layout: head height 1 to 1 and 3/8 inches, eye line 1 and 1/8 to 1 and 3/8 inches above the bottom edge.">
+      <defs>
+        <clipPath id="sq"><rect x="60" y="20" width="240" height="240"/></clipPath>
+        <marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 9L9 1" stroke="currentColor" stroke-width="1.6"/></marker>
+      </defs>
+      <rect class="paper" x="60" y="20" width="240" height="240"/>
+      <rect class="eyeband" x="60" y="94.4" width="240" height="31.2"/>
+      <g clip-path="url(#sq)" class="sitter">
+        <path d="M70 262c6-30 30-48 62-54 12-2 18-8 20-18l1-10h14l1 10c2 10 8 16 20 18 32 6 56 24 62 54z"/>
+        <ellipse cx="180" cy="110" rx="50" ry="70.8"/>
+      </g>
+      <line class="eyeline" x1="60" y1="110" x2="300" y2="110"/>
+      <g class="crop">
+        <path d="M60 4v10M44 20h10M300 4v10M316 20h-10M60 276v-10M44 260h10M300 276v-10M316 260h-10"/>
+      </g>
+      <g class="dim">
+        <path d="M230 39.2h104M230 180.8h104" class="ext"/>
+        <line x1="326" y1="39.2" x2="326" y2="180.8" marker-start="url(#tick)" marker-end="url(#tick)"/>
+        <path d="M60 260H22M60 110H22" class="ext"/>
+        <line x1="28" y1="260" x2="28" y2="110" marker-start="url(#tick)" marker-end="url(#tick)"/>
+        <line x1="60" y1="286" x2="300" y2="286" marker-start="url(#tick)" marker-end="url(#tick)"/>
+        <path d="M60 262v30M300 262v30" class="ext"/>
+      </g>
+      <g class="labels">
+        <text x="336" y="96">Head</text>
+        <text x="336" y="112" class="num">1–1⅜ in</text>
+        <text x="336" y="126" class="sub">50–69%</text>
+        <text x="18" y="170" text-anchor="end">Eyes</text>
+        <text x="18" y="186" text-anchor="end" class="num">1⅛–1⅜ in</text>
+        <text x="18" y="200" text-anchor="end" class="sub">56–69%</text>
+        <text x="180" y="298" text-anchor="middle" class="num">2 in</text>
+      </g>
+    </svg>
+    <figcaption id="template-cap">The official layout: a square photo, head 50–69% of its height, eyes 56–69% up from the bottom. The app measures both and crops for you.</figcaption>
+  </figure>
+
+  <section class="prep" aria-labelledby="prep-title">
+    <h2 id="prep-title">Before you start</h2>
+    <ul class="prep-list">
+      <li><b>Plain white or off-white wall.</b> Stand about half a metre in front of it so you don't cast a shadow on it.</li>
+      <li><b>Soft, even light on your face.</b> Face a window or lamp; avoid light from one side or from behind.</li>
+      <li><b>Glasses off.</b> Remove hats, headphones and earbuds. Religious head coverings worn daily are fine if your face is fully visible.</li>
+      <li><b>Everyday clothes.</b> No uniforms. Clothing that isn't white stands out better against the wall.</li>
+      <li><b>Hair away from your eyes</b>, and a neutral expression with both eyes open.</li>
+      <li><b>Camera at eye level</b>, about 1&nbsp;m (3&nbsp;ft) away. Much closer makes faces look distorted; the screen tells you if you need to move.</li>
+    </ul>
+  </section>
+
+  <footer class="fine">
+    <p>Everything runs in this browser: the camera image and your photo never leave this device. This page is not affiliated with the U.S. Department of State. Rules can change, so check the current requirements on travel.state.gov before you submit.</p>
+    <details>
+      <summary>About and licenses</summary>
+      <p>Face analysis uses Google MediaPipe Tasks Vision 0.10.35 with the Face Landmarker and Selfie Segmenter models (Apache License 2.0). Fonts: Inter and JetBrains Mono (SIL Open Font License 1.1). The photo is only cropped and resized, never retouched.</p>
+    </details>
+  </footer>
+</main>
+
+<!-- ───────────────────────────── Live ───────────────────────────── -->
+<section class="screen live" id="screen-live" aria-label="Camera" hidden>
+  <div class="stage" id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <div class="countdown" id="countdown" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+  </div>
+
+  <div class="topbar">
+    <button class="icon-btn" id="btn-live-back" type="button" aria-label="Back to start"><svg class="i"><use href="#i-back"/></svg></button>
+    <p class="instruction" id="instruction" role="status" aria-live="polite" tabindex="-1">Starting the camera…</p>
+  </div>
+
+  <aside class="panel" aria-label="Photo checks">
+    <figure class="thumb">
+      <canvas id="thumb" width="320" height="320"></canvas>
+      <figcaption id="thumb-cap">Your photo</figcaption>
+    </figure>
+    <ul class="checklist" id="checklist"></ul>
+  </aside>
+
+  <div class="controls">
+    <div class="control-group">
+      <button class="icon-btn" id="btn-flip" type="button" aria-label="Switch camera"><svg class="i"><use href="#i-flip"/></svg></button>
+      <label class="camera-pick"><span class="sr">Camera</span><select id="camera-select"></select></label>
+    </div>
+    <button class="shutter" id="btn-shutter" type="button" aria-label="Take photo now"><span></span></button>
+    <div class="control-group">
+      <button class="toggle" id="btn-voice" type="button" aria-pressed="false"><svg class="i"><use href="#i-voice"/></svg><span>Voice</span></button>
+      <button class="toggle" id="btn-auto" type="button" aria-pressed="true"><svg class="i"><use href="#i-timer"/></svg><span>Auto</span></button>
+    </div>
+    <label class="zoom" id="zoom-wrap" hidden><span>Zoom</span><input type="range" id="zoom" min="1" max="1" step="0.1" value="1"></label>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Review ───────────────────────────── -->
+<section class="screen review" id="screen-review" aria-labelledby="review-title" hidden>
+  <header class="review-head">
+    <button class="icon-btn" id="btn-review-back" type="button" aria-label="Back to start"><svg class="i"><use href="#i-back"/></svg></button>
+    <h1 id="review-title" tabindex="-1">Your photo</h1>
+  </header>
+
+  <p class="verdict" id="verdict" role="status"></p>
+
+  <div class="review-grid">
+    <div class="photo-col">
+      <div class="photo-frame">
+        <canvas id="result" width="600" height="600" role="img" aria-label="Cropped photo"></canvas>
+        <svg class="guide" id="guide" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      </div>
+      <label class="switch"><input type="checkbox" id="show-guide" checked> Show the official layout</label>
+
+      <div class="adjust">
+        <label>Head size <output id="head-out" class="num"></output>
+          <input type="range" id="head-range" min="50" max="69" step="0.5">
+        </label>
+        <label>Eye height <output id="eye-out" class="num"></output>
+          <input type="range" id="eye-range" min="56" max="69" step="0.5">
+        </label>
+        <button class="link" id="btn-reset-crop" type="button">Reset to recommended</button>
+      </div>
+
+      <div class="confirm-box">
+        <h2>Please confirm</h2>
+        <ul class="confirm" id="confirm">
+          <li><label><input type="checkbox"> I'm not wearing glasses</label></li>
+          <li><label><input type="checkbox"> No hat, headphones or earbuds (daily religious head coverings are fine)</label></li>
+          <li><label><input type="checkbox"> Everyday clothes, not a uniform</label></li>
+          <li><label><input type="checkbox"> Hair isn't covering my eyes or face</label></li>
+        </ul>
+      </div>
+
+      <div class="downloads">
+        <label class="size-pick">Image size
+          <select id="size-select">
+            <option value="600" selected>600 × 600 px (DS-160 and DV lottery)</option>
+            <option value="800">800 × 800 px</option>
+            <option value="1000">1000 × 1000 px</option>
+            <option value="1200">1200 × 1200 px</option>
+          </select>
+        </label>
+        <button class="btn primary" id="btn-download" type="button"><svg class="i"><use href="#i-download"/></svg>Download photo</button>
+        <button class="btn" id="btn-sheet" type="button"><svg class="i"><use href="#i-download"/></svg>Download 4 × 6 in print sheet</button>
+        <p class="file-note" id="file-note"></p>
+      </div>
+      <div class="again">
+        <button class="btn" id="btn-retake" type="button"><svg class="i"><use href="#i-camera"/></svg>Retake</button>
+        <button class="btn quiet" id="btn-other-photo" type="button"><svg class="i"><use href="#i-image"/></svg>Check another photo</button>
+      </div>
+    </div>
+
+    <div class="report-col">
+      <h2>Measurements</h2>
+      <dl class="facts" id="facts"></dl>
+      <h2>Photo checks</h2>
+      <ul class="checklist static" id="review-checks"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- Photo source chooser (used when the live camera isn't available, or on request) -->
+<dialog class="sheet" id="photo-dialog" aria-labelledby="photo-dialog-title">
+  <h2 id="photo-dialog-title">Check a photo</h2>
+  <p id="photo-dialog-text">Take a new photo with your device's camera app, or choose one you already have. It gets the same checks and the official crop.</p>
+  <div class="actions">
+    <label class="btn primary file-btn"><svg class="i"><use href="#i-camera"/></svg>Take a photo<input type="file" id="file-camera" accept="image/*" capture="user"></label>
+    <label class="btn file-btn"><svg class="i"><use href="#i-image"/></svg>Choose a photo<input type="file" id="file-pick" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*"></label>
+  </div>
+  <form method="dialog"><button class="link" value="cancel">Cancel</button></form>
+</dialog>
+
+<div class="busy" id="busy" role="status" aria-live="polite" hidden><div class="busy-card"><span class="spinner" aria-hidden="true"></span><p id="busy-text">Measuring…</p></div></div>
+</div>
+
+<!--@ASSETS-->
+<!--@SCRIPT-->
+</body>
+</html>
